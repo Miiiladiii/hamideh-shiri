@@ -101,6 +101,17 @@
   <!-- جایگاه نماد اینماد پس از دریافت -->
   <div id="enamad"></div>
 </footer>
+<div class="themes" aria-label="تم رنگی (فقط پیش‌نمایش)"><span>رنگ:</span>
+<button data-t="chocolate" style="background:linear-gradient(135deg,#2e1a12,#c49a4a)" title="شکلاتی"></button>
+<button data-t="black" style="background:linear-gradient(135deg,#050505,#d4af37)" title="مشکی"></button>
+<button data-t="green" style="background:linear-gradient(135deg,#0d261c,#c9a24a)" title="سبز"></button>
+<button data-t="navy" style="background:linear-gradient(135deg,#0f1d3a,#c0953f)" title="سرمه‌ای"></button></div>
+<script>
+(function(){var h=document.documentElement,bs=document.querySelectorAll('.themes button');
+function set(t){if(t==='chocolate')h.removeAttribute('data-theme');else h.setAttribute('data-theme',t);
+ bs.forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.t=t}catch(e){}}
+bs.forEach(function(b){b.onclick=function(){set(b.dataset.t)}});set((function(){try{return localStorage.t}catch(e){}})()||'chocolate')})();
+</script>
 <script>
 function send(e){e.preventDefault();var f=e.target;
  var t="سلام، من "+f.n.value+" هستم. شماره تماس: "+f.p.value+"\n"+f.m.value;
