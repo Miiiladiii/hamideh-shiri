@@ -69,5 +69,5 @@ footer{background:linear-gradient(135deg,var(--d1),var(--d2));border-top:2px sol
 .themes{position:fixed;bottom:16px;left:16px;z-index:99;display:flex;gap:8px;background:#000a;padding:8px 10px;border-radius:30px;backdrop-filter:blur(8px);align-items:center;color:#fff;font-size:.8rem}
 .themes button{width:28px;height:28px;border-radius:50%;border:2px solid #fff8;cursor:pointer;padding:0}
 .themes button.on{border-color:#fff;transform:scale(1.2)}
-@media(max-width:760px){.two{grid-template-columns:1fr}.scale{opacity:.18;width:220px}nav a:not(.btn){display:none}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.scale{opacity:.08;width:220px}nav a:not(.btn){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
