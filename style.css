@@ -1,4 +1,4 @@
-:root{--navy:#14213d;--gold:#b08d3c;--bg:#faf8f4;--ink:#222;--mut:#666}
+:root{--navy:#0f1d3a;--navy2:#1b3157;--gold:#c9a24a;--bg:#faf8f4;--ink:#222;--mut:#666}
 *{box-sizing:border-box}
 body{margin:0;font-family:Vazirmatn,"IRANSans",Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9}
 a{color:inherit}
@@ -10,10 +10,10 @@ nav{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}nav a{text-decorat
 section{padding:4rem 5vw}.alt{background:#f1ede4}
 h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.5;margin:.3rem 0;color:var(--navy)}
 h2{color:var(--navy);margin:0 0 1.5rem;border-right:5px solid var(--gold);padding-right:.8rem}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;padding-top:5rem}
+
 .kicker{color:var(--gold);font-weight:700;margin:0}.lead{color:var(--mut);font-size:1.1rem}
 .card{background:#fff;border-radius:12px;padding:1.4rem;box-shadow:0 2px 12px #0001}
-.stats{display:grid;gap:1rem}.stats div{display:flex;flex-direction:column}.stats b{font-size:1.8rem;color:var(--navy)}.stats span{color:var(--mut)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
 .card h3{margin:0 0 .3rem;color:var(--navy)}.card p{margin:0;color:var(--mut)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
@@ -24,4 +24,29 @@ details{background:#fff;border-radius:10px;padding:.8rem 1.2rem;margin-bottom:.7
 form label{display:block;margin-bottom:.8rem}input,textarea{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px;font:inherit}
 form small,.note{display:block;color:var(--mut);font-size:.85rem;margin-top:.6rem}
 footer{background:var(--navy);color:#ddd;text-align:center;padding:2rem 5vw}footer .note{color:#aaa}
-@media(max-width:760px){.hero,.two{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.scale{opacity:.18!important;width:220px!important}nav a:not(.btn){display:none}}
+
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center;padding:6rem 5vw 4rem;color:#fff;
+ background:linear-gradient(135deg,#0a1530,#1b3157,#0f1d3a,#26406e);background-size:300% 300%;animation:flow 16s ease infinite}
+.hero h1{color:#fff}.hero h1 span{display:block;font-size:.55em;font-weight:400;color:#e6cf95;margin-top:.5rem}
+.hero .lead{color:#d6dcea;max-width:34rem}.hero .btn.ghost{border-color:#fff;color:#fff}
+.hero-text{position:relative;z-index:2;max-width:40rem}
+.hero .stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero .stats div{border-right:2px solid var(--gold);padding-right:.8rem}.hero .stats b{display:block;font-size:1.6rem;color:#e6cf95}.hero .stats span{color:#c5cde0;font-size:.9rem}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 14s ease-in-out infinite}
+.o1{width:380px;height:380px;background:#c9a24a;top:-120px;left:-80px}
+.o2{width:300px;height:300px;background:#3b66b0;bottom:-100px;right:30%;animation-delay:-5s}
+.o3{width:220px;height:220px;background:#c9a24a;bottom:10%;left:35%;opacity:.18;animation-delay:-9s}
+.scale{position:absolute;left:6vw;top:50%;width:min(380px,32vw);transform:translateY(-50%);opacity:.85;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 0 25px #c9a24a66)}
+.beam{transform-origin:100px 55px;animation:tilt 6s ease-in-out infinite}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s ease forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.card{transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-5px);box-shadow:0 10px 28px #0f1d3a22}
+.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes bob{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-54%)}}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
